@@ -1,6 +1,6 @@
 # Balcony Rat
 
-Dwujęzyczna, statyczna strona o szczurach domowych. Polski znajduje się pod `/`, angielski pod `/en/`. Kadrowanie rozdziału zmienia się wraz z przewijaniem. Strona respektuje systemowe ustawienie ograniczenia ruchu.
+Statyczna strona o szczurach domowych. Polski znajduje się pod `/`, angielski pod `/en/`, a chiński uproszczony pod `/zh/`. Kadrowanie rozdziału zmienia się wraz z przewijaniem. Strona respektuje systemowe ustawienie ograniczenia ruchu.
 
 ## Podgląd lokalny
 

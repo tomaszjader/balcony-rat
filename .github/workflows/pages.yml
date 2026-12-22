@@ -20,9 +20,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          mkdir -p public/en
+          mkdir -p public/en public/zh
           cp index.html public/
           cp en/index.html public/en/
+          cp zh/index.html public/zh/
           cp -r assets public/
       - uses: actions/upload-pages-artifact@v3
         with:
