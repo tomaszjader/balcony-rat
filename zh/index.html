@@ -6,38 +6,65 @@
   <title>Balcony Rat — 阳台上的两只宠物鼠</title>
   <meta name="description" content="华沙的黄昏，两只宠物鼠在阳台的花盆间探险。来认识一下这对小伙伴。">
   <meta name="theme-color" content="#171411">
-  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&family=Fraunces:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/site.css?v=balcony">
-  <script defer src="../assets/scroll.js"></script>
+  <link rel="icon" href="../assets/icon.svg?v=rat2" type="image/svg+xml">
+  <link rel="canonical" href="https://tomaszjader.github.io/balcony-rat/zh/">
+  <link rel="alternate" hreflang="pl" href="https://tomaszjader.github.io/balcony-rat/">
+  <link rel="alternate" hreflang="en" href="https://tomaszjader.github.io/balcony-rat/en/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://tomaszjader.github.io/balcony-rat/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://tomaszjader.github.io/balcony-rat/">
+  <meta property="og:url" content="https://tomaszjader.github.io/balcony-rat/zh/">
+  <meta property="og:title" content="Balcony Rat — 阳台上的两只宠物鼠">
+  <meta property="og:description" content="华沙的黄昏，两只宠物鼠在阳台的花盆间探险。来认识一下这对小伙伴。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://tomaszjader.github.io/balcony-rat/assets/rats.webp">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="../assets/fonts/serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css?v=rat2">
+  <script defer src="../assets/scroll.js?v=rat2"></script>
 </head>
 <body id="top">
   <a class="skip" href="#content">跳到正文</a>
   <header class="header">
     <div class="wrap header-inner">
-      <a class="brand" href="#top"><span aria-hidden="true">✦</span> balcony rat.</a>
-      <nav class="main-nav" aria-label="主导航">
+      <a class="brand" href="#top"><img src="../assets/icon.svg?v=rat2" width="46" height="42" alt="">Balcony<span>Rat</span></a>
+      <nav class="main-nav" id="nav" aria-label="主导航">
         <a href="#together">认识宠物鼠</a>
         <a href="#explore">它们的世界</a>
+        <a href="#track">计算器</a>
         <a href="#care">领养前须知</a>
+        <a href="#contact">联系</a>
       </nav>
       <nav class="languages" aria-label="选择语言">
         <a href="../" lang="pl" hreflang="pl" aria-label="Polski">PL</a>
         <a href="../en/" lang="en" hreflang="en" aria-label="English">EN</a>
         <a href="./" lang="zh-Hans" hreflang="zh-Hans" aria-current="page" aria-label="简体中文">中文</a>
       </nav>
+      <button class="toggle" hidden aria-controls="nav" aria-expanded="false" aria-label="菜单"><i></i><i></i></button>
     </div>
   </header>
   <main id="content">
-    <section class="hero" aria-labelledby="headline">
+    <section class="reel" aria-labelledby="headline">
+      <div class="hero stage">
       <img src="../assets/rats.webp?v=balcony" alt="两只宠物鼠坐在阳台的木地板上，远处是华沙的天际线" fetchpriority="high" width="1440" height="960">
+      <video playsinline preload="none" muted aria-hidden="true"></video>
       <div class="wrap hero-content">
         <p class="eyebrow">华沙 · 日落时分</p>
         <h1 id="headline">阳台上的<br><em>两只宠物鼠</em></h1>
         <p class="lead">花盆间传来窸窸窣窣的声音。先探出一个小鼻子，接着又冒出一个。阳台上的夜晚就这样开始了。</p>
-        <a class="pill" href="#together">探索它们的世界 <span aria-hidden="true">↓</span></a>
+        <div class="actions">
+          <a class="pill" href="#together">探索它们的世界 <span aria-hidden="true">↓</span></a>
+          <button type="button" id="listen" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4"/></svg>
+            <b>听一听</b>
+          </button>
+        </div>
+        <span id="sound-status" role="status"></span>
+      </div>
+      <div class="wrap strip" hidden>
+        <a href="#together">↓ &nbsp;滚动观看短片</a>
+        <span class="meter" aria-hidden="true"><span id="time">0:00</span><i></i>0:05</span>
+      </div>
       </div>
     </section>
     <section class="wrap intro" id="together">
@@ -45,7 +72,7 @@
         <p class="eyebrow">群居生活</p>
         <h2>有伙伴在，<br><em>日子更热闹。</em></h2>
       </div>
-      <p class="intro-copy">宠物鼠喜欢挨着睡觉、一起玩耍，也会结伴探索。多观察一会儿，你就会发现，每只鼠都有自己探索世界的方式。</p>
+      <div><p class="intro-copy">宠物鼠喜欢挨着睡觉、一起玩耍，也会结伴探索。多观察一会儿，你就会发现，每只鼠都有自己探索世界的方式。</p><p class="story">小棕对纸筒里的路了如指掌。戴着灰色小兜帽的胡椒每次都要在入口闻一闻。昨天它在这里发现了一片薄荷叶，今天又来看看有没有长出第二片。</p></div>
     </section>
     <section class="cinema" id="explore" aria-labelledby="chapter-title">
       <div class="cinema-frame">
@@ -53,10 +80,42 @@
         <div class="wrap cinema-content">
           <p class="eyebrow">夜幕下的阳台</p>
           <h2 id="chapter-title">一缕薄荷香</h2>
-          <p>棕色的小家伙钻进了纸筒。它的伙伴已经循着香味，找到了花盆后面的薄荷。</p>
+          <p>小棕先到终点，胡椒找到了薄荷。它们都说自己赢了。</p>
           <div class="progress" aria-hidden="true"></div>
         </div>
       </div>
+    </section>
+    <section class="wrap trail" id="track" aria-labelledby="track-title">
+      <p class="eyebrow">隧道里程计算器</p>
+      <h2 id="track-title">到薄荷那里<em>有多远？</em></h2>
+      <p class="summary-copy">设置纸筒的长度和小棕每轮穿过纸筒的次数。从一端进去、另一端出来算一次，原路返回再算一次。</p>
+      <form class="calc">
+        <div class="controls">
+          <label for="length">纸筒长度 <output for="length">75 厘米</output></label>
+          <input type="range" id="length" min="10" max="200" value="75" step="5">
+          <label for="count">每轮穿过次数 <output for="count">8</output></label>
+          <input type="range" id="count" min="1" max="50" value="8">
+          <label for="rounds">轮数 <output for="rounds">3</output></label>
+          <input type="range" id="rounds" min="1" max="20" value="3">
+          <button type="reset">恢复默认设置</button>
+        </div>
+        <div class="result" aria-live="polite" aria-atomic="true">
+          <h3>总距离</h3>
+          <strong id="total">18 米</strong>
+          <div class="split">每轮距离 <b id="lap">6 米</b></div>
+          <div class="split">总次数 <b id="amount">24</b></div>
+        </div>
+      </form>
+      <div class="timer" hidden>
+        <div class="clock"><label for="minutes">游戏计时器</label>
+          <select id="minutes"><option value="1">1 分钟</option><option value="3">3 分钟</option><option value="5" selected>5 分钟</option><option value="10">10 分钟</option><option value="15">15 分钟</option><option value="20">20 分钟</option><option value="30">30 分钟</option></select>
+        </div>
+        <b role="timer" id="clock">05:00</b>
+        <div class="track"><progress value="0" max="1" aria-label="游戏进度"></progress><span id="notice" role="status"></span></div>
+        <button type="button" class="pill" id="play">开始计时</button>
+        <button type="button" id="restart">重置计时器</button>
+      </div>
+      <small>这是一款数学小游戏。计时器独立运行，更改时长会重置倒计时。</small>
     </section>
     <section class="wrap care" id="care">
       <h2>领养前的准备</h2>
@@ -84,10 +143,32 @@
         <a class="pill" href="https://www.rspca.org.uk/adviceandwelfare/pets/rodents/rats">阅读 RSPCA 指南（英文） <span aria-hidden="true">↗</span></a>
       </div>
     </section>
+    <section class="wrap contact" id="contact">
+      <div>
+        <p class="eyebrow">联系作者</p>
+        <h2>给它们<em>写封信</em></h2>
+        <p>明天小棕和胡椒该去哪里探险？把你的点子告诉网站作者吧。</p>
+        <a href="mailto:tomasz.jader@gmail.com">tomasz.jader@gmail.com ↗</a>
+      </div>
+      <form id="letter" hidden>
+        <label for="name">姓名</label><input id="name" autocomplete="given-name" required maxlength="60" placeholder="怎么称呼你？">
+        <label for="message">留言</label><textarea id="message" rows="4" required maxlength="1000" placeholder="亲爱的小棕和胡椒……"></textarea>
+        <div class="actions"><button type="submit" class="pill">打开邮箱 <span aria-hidden="true">↗</span></button>
+        <button id="copy" type="button">复制留言</button></div>
+        <small role="status">请在邮件应用中确认内容并自行发送。</small>
+      </form>
+    </section>
   </main>
   <footer class="wrap footer">
-    <a class="brand" href="#top"><span aria-hidden="true">✦</span> balcony rat.</a>
-    <p>图片由人工智能生成</p>
+    <a class="brand" href="#top"><img src="../assets/icon.svg?v=rat2" width="46" height="42" alt="">Balcony<span>Rat</span></a>
+    <nav aria-label="其他阳台">
+      <a href="https://tomaszjader.github.io/balcony-capybara/zh/">BalconyCapybara ↗</a>
+      <a href="https://tomaszjader.github.io/balcony-cat/zh/">BalconyCat ↗</a>
+      <a href="https://tomaszjader.github.io/balcony-pig/zh/">BalconyPig ↗</a>
+      <a href="https://tomaszjader.github.io/balcony-cow/zh/">BalconyCow ↗</a>
+      <a href="https://tomaszjader.github.io/balcony-farm/zh/">BalconyFarm ↗</a>
+    </nav>
+    <p>故事纯属虚构，插图由人工智能生成，短片和声音由 Higgsfield 制作。</p>
     <a href="#top">返回顶部 ↑</a>
   </footer>
 </body>

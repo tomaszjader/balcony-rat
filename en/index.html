@@ -6,38 +6,65 @@
   <title>Balcony Rat — Rats on the balcony</title>
   <meta name="description" content="Two rats, one balcony and Warsaw at dusk. Meet the pair exploring the space between the flowerpots.">
   <meta name="theme-color" content="#171411">
-  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&family=Fraunces:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/site.css?v=balcony">
-  <script defer src="../assets/scroll.js"></script>
+  <link rel="icon" href="../assets/icon.svg?v=rat2" type="image/svg+xml">
+  <link rel="canonical" href="https://tomaszjader.github.io/balcony-rat/en/">
+  <link rel="alternate" hreflang="pl" href="https://tomaszjader.github.io/balcony-rat/">
+  <link rel="alternate" hreflang="en" href="https://tomaszjader.github.io/balcony-rat/en/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://tomaszjader.github.io/balcony-rat/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://tomaszjader.github.io/balcony-rat/">
+  <meta property="og:url" content="https://tomaszjader.github.io/balcony-rat/en/">
+  <meta property="og:title" content="Balcony Rat — Rats on the balcony">
+  <meta property="og:description" content="Two rats, one balcony and Warsaw at dusk. Meet the pair exploring the space between the flowerpots.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://tomaszjader.github.io/balcony-rat/assets/rats.webp">
+  <meta property="og:locale" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="../assets/fonts/serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css?v=rat2">
+  <script defer src="../assets/scroll.js?v=rat2"></script>
 </head>
 <body id="top">
   <a class="skip" href="#content">Skip to content</a>
   <header class="header">
     <div class="wrap header-inner">
-      <a class="brand" href="#top"><span aria-hidden="true">✦</span> balcony rat.</a>
-      <nav class="main-nav" aria-label="Main navigation">
+      <a class="brand" href="#top"><img src="../assets/icon.svg?v=rat2" width="46" height="42" alt="">Balcony<span>Rat</span></a>
+      <nav class="main-nav" id="nav" aria-label="Main navigation">
         <a href="#together">Meet the rats</a>
         <a href="#explore">Their world</a>
+        <a href="#track">Calculator</a>
         <a href="#care">Before adopting</a>
+        <a href="#contact">Contact</a>
       </nav>
       <nav class="languages" aria-label="Choose language">
         <a href="../" lang="pl" hreflang="pl" aria-label="Polski">PL</a>
         <a href="./" lang="en" hreflang="en" aria-current="page" aria-label="English">EN</a>
         <a href="../zh/" lang="zh-Hans" hreflang="zh-Hans" aria-label="简体中文">中文</a>
       </nav>
+      <button class="toggle" hidden aria-controls="nav" aria-expanded="false" aria-label="Menu"><i></i><i></i></button>
     </div>
   </header>
   <main id="content">
-    <section class="hero" aria-labelledby="headline">
+    <section class="reel" aria-labelledby="headline">
+      <div class="hero stage">
       <img src="../assets/rats.webp?v=balcony" alt="Two rats on a wooden balcony overlooking Warsaw" fetchpriority="high" width="1440" height="960">
+      <video playsinline preload="none" muted aria-hidden="true"></video>
       <div class="wrap hero-content">
         <p class="eyebrow">Warsaw · Sunset</p>
         <h1 id="headline">Rats on<br><em>the balcony.</em></h1>
         <p class="lead">There’s a rustle between the flowerpots. One nose appears, then another. Evening on our balcony has begun.</p>
-        <a class="pill" href="#together">Explore their world <span aria-hidden="true">↓</span></a>
+        <div class="actions">
+          <a class="pill" href="#together">Explore their world <span aria-hidden="true">↓</span></a>
+          <button type="button" id="listen" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4"/></svg>
+            <b>Listen</b>
+          </button>
+        </div>
+        <span id="sound-status" role="status"></span>
+      </div>
+      <div class="wrap strip" hidden>
+        <a href="#together">↓ &nbsp;Scroll through the film</a>
+        <span class="meter" aria-hidden="true"><span id="time">0:00</span><i></i>0:05</span>
+      </div>
       </div>
     </section>
     <section class="wrap intro" id="together">
@@ -45,7 +72,7 @@
         <p class="eyebrow">LIFE TOGETHER</p>
         <h2>Better<br><em>together.</em></h2>
       </div>
-      <p class="intro-copy">Pet rats sleep close together, play and explore side by side. Watch a group for a while and you’ll notice that each rat has its own way of investigating the world.</p>
+      <div><p class="intro-copy">Pet rats sleep close together, play and explore side by side. Watch a group for a while and you’ll notice that each rat has its own way of investigating the world.</p><p class="story">Rudy knows the tunnel by heart. Pieprz, the one in the grey hood, still stops to sniff the entrance. Yesterday he found a mint leaf there. Today he’s checking whether another one has sprouted.</p></div>
     </section>
     <section class="cinema" id="explore" aria-labelledby="chapter-title">
       <div class="cinema-frame">
@@ -53,10 +80,42 @@
         <div class="wrap cinema-content">
           <p class="eyebrow">After dark on the balcony</p>
           <h2 id="chapter-title">A hint of mint</h2>
-          <p>One heads straight for the tunnel. His friend has already sniffed out what’s growing behind the pot.</p>
+          <p>Rudy got to the finish line first. Pieprz found the mint. They both claim victory.</p>
           <div class="progress" aria-hidden="true"></div>
         </div>
       </div>
+    </section>
+    <section class="wrap trail" id="track" aria-labelledby="track-title">
+      <p class="eyebrow">Tunnel calculator</p>
+      <h2 id="track-title">How far <em>to the mint?</em></h2>
+      <p class="summary-copy">Choose the tunnel length and how many times Rudy goes through it in one round. Going in one end and out the other counts as one pass. The return trip counts as another.</p>
+      <form class="calc">
+        <div class="controls">
+          <label for="length">Tunnel length <output for="length">75 cm</output></label>
+          <input type="range" id="length" min="10" max="200" value="75" step="5">
+          <label for="count">Passes per round <output for="count">8</output></label>
+          <input type="range" id="count" min="1" max="50" value="8">
+          <label for="rounds">Number of rounds <output for="rounds">3</output></label>
+          <input type="range" id="rounds" min="1" max="20" value="3">
+          <button type="reset">Reset calculator</button>
+        </div>
+        <div class="result" aria-live="polite" aria-atomic="true">
+          <h3>Total distance</h3>
+          <strong id="total">18 m</strong>
+          <div class="split">One round <b id="lap">6 m</b></div>
+          <div class="split">Total passes <b id="amount">24</b></div>
+        </div>
+      </form>
+      <div class="timer" hidden>
+        <div class="clock"><label for="minutes">Play timer</label>
+          <select id="minutes"><option value="1">1 min</option><option value="3">3 min</option><option value="5" selected>5 min</option><option value="10">10 min</option><option value="15">15 min</option><option value="20">20 min</option><option value="30">30 min</option></select>
+        </div>
+        <b role="timer" id="clock">05:00</b>
+        <div class="track"><progress value="0" max="1" aria-label="Play time"></progress><span id="notice" role="status"></span></div>
+        <button type="button" class="pill" id="play">Start timer</button>
+        <button type="button" id="restart">Reset timer</button>
+      </div>
+      <small>This is a maths game. The timer works independently of the calculator. Changing the duration resets it.</small>
     </section>
     <section class="wrap care" id="care">
       <h2>Before you adopt.</h2>
@@ -84,10 +143,32 @@
         <a class="pill" href="https://www.rspca.org.uk/adviceandwelfare/pets/rodents/rats">Read the RSPCA guide <span aria-hidden="true">↗</span></a>
       </div>
     </section>
+    <section class="wrap contact" id="contact">
+      <div>
+        <p class="eyebrow">Contact</p>
+        <h2>A letter to <em>the pair.</em></h2>
+        <p>What should Rudy and Pieprz discover tomorrow? Send your idea to the creator of this page.</p>
+        <a href="mailto:tomasz.jader@gmail.com">tomasz.jader@gmail.com ↗</a>
+      </div>
+      <form id="letter" hidden>
+        <label for="name">Name</label><input id="name" autocomplete="given-name" required maxlength="60" placeholder="What’s your name?">
+        <label for="message">Message</label><textarea id="message" rows="4" required maxlength="1000" placeholder="Dear Rudy and Pieprz…"></textarea>
+        <div class="actions"><button type="submit" class="pill">Open email app <span aria-hidden="true">↗</span></button>
+        <button id="copy" type="button">Copy message</button></div>
+        <small role="status">You’ll review and send the message in your email app.</small>
+      </form>
+    </section>
   </main>
   <footer class="wrap footer">
-    <a class="brand" href="#top"><span aria-hidden="true">✦</span> balcony rat.</a>
-    <p>AI-generated imagery</p>
+    <a class="brand" href="#top"><img src="../assets/icon.svg?v=rat2" width="46" height="42" alt="">Balcony<span>Rat</span></a>
+    <nav aria-label="Other balconies">
+      <a href="https://tomaszjader.github.io/balcony-capybara/en/">BalconyCapybara ↗</a>
+      <a href="https://tomaszjader.github.io/balcony-cat/en/">BalconyCat ↗</a>
+      <a href="https://tomaszjader.github.io/balcony-pig/en/">BalconyPig ↗</a>
+      <a href="https://tomaszjader.github.io/balcony-cow/en/">BalconyCow ↗</a>
+      <a href="https://tomaszjader.github.io/balcony-farm/en/">BalconyFarm ↗</a>
+    </nav>
+    <p>A fictional story with AI illustrations. Film and sound created in Higgsfield.</p>
     <a href="#top">Back to top ↑</a>
   </footer>
 </body>

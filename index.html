@@ -6,38 +6,65 @@
   <title>Balcony Rat — Szczury na balkonie</title>
   <meta name="description" content="Dwa szczury, jeden balkon i Warszawa o zmierzchu. Zajrzyj między doniczki i poznaj tę parę z bliska.">
   <meta name="theme-color" content="#171411">
-  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&family=Fraunces:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./assets/site.css?v=balcony">
-  <script defer src="./assets/scroll.js"></script>
+  <link rel="icon" href="./assets/icon.svg?v=rat2" type="image/svg+xml">
+  <link rel="canonical" href="https://tomaszjader.github.io/balcony-rat/">
+  <link rel="alternate" hreflang="pl" href="https://tomaszjader.github.io/balcony-rat/">
+  <link rel="alternate" hreflang="en" href="https://tomaszjader.github.io/balcony-rat/en/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://tomaszjader.github.io/balcony-rat/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://tomaszjader.github.io/balcony-rat/">
+  <meta property="og:url" content="https://tomaszjader.github.io/balcony-rat/">
+  <meta property="og:title" content="Balcony Rat — Szczury na balkonie">
+  <meta property="og:description" content="Dwa szczury, jeden balkon i Warszawa o zmierzchu. Zajrzyj między doniczki i poznaj tę parę z bliska.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://tomaszjader.github.io/balcony-rat/assets/rats.webp">
+  <meta property="og:locale" content="pl_PL">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="./assets/fonts/serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./assets/site.css?v=rat2">
+  <script defer src="./assets/scroll.js?v=rat2"></script>
 </head>
 <body id="top">
   <a class="skip" href="#content">Przejdź do treści</a>
   <header class="header">
     <div class="wrap header-inner">
-      <a class="brand" href="#top"><span aria-hidden="true">✦</span> balcony rat.</a>
-      <nav class="main-nav" aria-label="Nawigacja główna">
+      <a class="brand" href="#top"><img src="./assets/icon.svg?v=rat2" width="46" height="42" alt="">Balcony<span>Rat</span></a>
+      <nav class="main-nav" id="nav" aria-label="Nawigacja główna">
         <a href="#together">Poznaj szczury</a>
         <a href="#explore">Ich świat</a>
+        <a href="#track">Kalkulator</a>
         <a href="#care">Przed adopcją</a>
+        <a href="#contact">Kontakt</a>
       </nav>
       <nav class="languages" aria-label="Wybierz język">
         <a href="./" lang="pl" hreflang="pl" aria-current="page" aria-label="Polski">PL</a>
         <a href="en/" lang="en" hreflang="en" aria-label="English">EN</a>
         <a href="./zh/" lang="zh-Hans" hreflang="zh-Hans" aria-label="简体中文">中文</a>
       </nav>
+      <button class="toggle" hidden aria-controls="nav" aria-expanded="false" aria-label="Menu"><i></i><i></i></button>
     </div>
   </header>
   <main id="content">
-    <section class="hero" aria-labelledby="headline">
+    <section class="reel" aria-labelledby="headline">
+      <div class="hero stage">
       <img src="./assets/rats.webp?v=balcony" alt="Dwa szczury na drewnianej podłodze balkonu z widokiem na Warszawę" fetchpriority="high" width="1440" height="960">
+      <video playsinline preload="none" muted aria-hidden="true"></video>
       <div class="wrap hero-content">
         <p class="eyebrow">Warszawa · Zachód słońca</p>
         <h1 id="headline">Szczury<br><em>na balkonie.</em></h1>
         <p class="lead">Między doniczkami coś szeleści. Najpierw widać jeden nos, po chwili drugi. Tak zaczyna się wieczór na naszym balkonie.</p>
-        <a class="pill" href="#together">Zobacz ich świat <span aria-hidden="true">↓</span></a>
+        <div class="actions">
+          <a class="pill" href="#together">Zobacz ich świat <span aria-hidden="true">↓</span></a>
+          <button type="button" id="listen" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4"/></svg>
+            <b>Posłuchaj</b>
+          </button>
+        </div>
+        <span id="sound-status" role="status"></span>
+      </div>
+      <div class="wrap strip" hidden>
+        <a href="#together">↓ &nbsp;Przewijaj film</a>
+        <span class="meter" aria-hidden="true"><span id="time">0:00</span><i></i>0:05</span>
+      </div>
       </div>
     </section>
     <section class="wrap intro" id="together">
@@ -45,7 +72,7 @@
         <p class="eyebrow">ŻYCIE W GRUPIE</p>
         <h2>Najlepiej<br><em>razem.</em></h2>
       </div>
-      <p class="intro-copy">Szczury domowe śpią blisko siebie, bawią się i wspólnie odkrywają otoczenie. Obserwując grupę, szybko zauważysz, że każdy ma własny sposób na poznawanie świata.</p>
+      <div><p class="intro-copy">Szczury domowe śpią blisko siebie, bawią się i wspólnie odkrywają otoczenie. Obserwując grupę, szybko zauważysz, że każdy ma własny sposób na poznawanie świata.</p><p class="story">Rudy zna drogę przez tunel na pamięć. Pieprz, ten w szarym kapturku, za każdym razem węszy przy wejściu. Wczoraj znalazł tam listek mięty. Dziś sprawdza, czy nie wyrósł drugi.</p></div>
     </section>
     <section class="cinema" id="explore" aria-labelledby="chapter-title">
       <div class="cinema-frame">
@@ -53,10 +80,42 @@
         <div class="wrap cinema-content">
           <p class="eyebrow">Balkon po zmroku</p>
           <h2 id="chapter-title">Tropem mięty</h2>
-          <p>Rudy wybrał tunel. Jego kumpel już wie, co tak pachnie za doniczką.</p>
+          <p>Rudy dotarł do mety pierwszy. Pieprz znalazł miętę. Obaj twierdzą, że wygrali.</p>
           <div class="progress" aria-hidden="true"></div>
         </div>
       </div>
+    </section>
+    <section class="wrap trail" id="track" aria-labelledby="track-title">
+      <p class="eyebrow">Kalkulator trasy</p>
+      <h2 id="track-title">Ile metrów <em>do mięty?</em></h2>
+      <p class="summary-copy">Ustaw długość tunelu i liczbę przejść Rudego w jednej rundzie. Jedno przejście liczymy od wejścia do wyjścia. Droga powrotna to kolejne przejście.</p>
+      <form class="calc">
+        <div class="controls">
+          <label for="length">Długość tunelu <output for="length">75 cm</output></label>
+          <input type="range" id="length" min="10" max="200" value="75" step="5">
+          <label for="count">Przejścia w rundzie <output for="count">8</output></label>
+          <input type="range" id="count" min="1" max="50" value="8">
+          <label for="rounds">Liczba rund <output for="rounds">3</output></label>
+          <input type="range" id="rounds" min="1" max="20" value="3">
+          <button type="reset">Przywróć ustawienia</button>
+        </div>
+        <div class="result" aria-live="polite" aria-atomic="true">
+          <h3>Łączny dystans</h3>
+          <strong id="total">18 m</strong>
+          <div class="split">Jedna runda <b id="lap">6 m</b></div>
+          <div class="split">Wszystkie przejścia <b id="amount">24</b></div>
+        </div>
+      </form>
+      <div class="timer" hidden>
+        <div class="clock"><label for="minutes">Minutnik zabawy</label>
+          <select id="minutes"><option value="1">1 min</option><option value="3">3 min</option><option value="5" selected>5 min</option><option value="10">10 min</option><option value="15">15 min</option><option value="20">20 min</option><option value="30">30 min</option></select>
+        </div>
+        <b role="timer" id="clock">05:00</b>
+        <div class="track"><progress value="0" max="1" aria-label="Czas zabawy"></progress><span id="notice" role="status"></span></div>
+        <button type="button" class="pill" id="play">Zacznij zabawę</button>
+        <button type="button" id="restart">Od nowa</button>
+      </div>
+      <small>To zabawa matematyczna. Minutnik działa niezależnie od kalkulatora. Zmiana czasu resetuje minutnik.</small>
     </section>
     <section class="wrap care" id="care">
       <h2>Zanim adoptujesz.</h2>
@@ -84,10 +143,32 @@
         <a class="pill" href="https://www.rspca.org.uk/adviceandwelfare/pets/rodents/rats">Poradnik RSPCA (po angielsku) <span aria-hidden="true">↗</span></a>
       </div>
     </section>
+    <section class="wrap contact" id="contact">
+      <div>
+        <p class="eyebrow">Kontakt</p>
+        <h2>List do <em>duetu.</em></h2>
+        <p>Co Rudy i Pieprz powinni odkryć jutro? Napisz do autora strony.</p>
+        <a href="mailto:tomasz.jader@gmail.com">tomasz.jader@gmail.com ↗</a>
+      </div>
+      <form id="letter" hidden>
+        <label for="name">Imię</label><input id="name" autocomplete="given-name" required maxlength="60" placeholder="Jak masz na imię?">
+        <label for="message">Wiadomość</label><textarea id="message" rows="4" required maxlength="1000" placeholder="Drogi Rudy, drogi Pieprzu…"></textarea>
+        <div class="actions"><button type="submit" class="pill">Otwórz pocztę <span aria-hidden="true">↗</span></button>
+        <button id="copy" type="button">Kopiuj treść</button></div>
+        <small role="status">Wiadomość wyślesz samodzielnie w swojej aplikacji pocztowej.</small>
+      </form>
+    </section>
   </main>
   <footer class="wrap footer">
-    <a class="brand" href="#top"><span aria-hidden="true">✦</span> balcony rat.</a>
-    <p>Ilustracje wygenerowane przez AI</p>
+    <a class="brand" href="#top"><img src="./assets/icon.svg?v=rat2" width="46" height="42" alt="">Balcony<span>Rat</span></a>
+    <nav aria-label="Inne balkony">
+      <a href="https://tomaszjader.github.io/balcony-capybara/">BalconyCapybara ↗</a>
+      <a href="https://tomaszjader.github.io/balcony-cat/">BalconyCat ↗</a>
+      <a href="https://tomaszjader.github.io/balcony-pig/">BalconyPig ↗</a>
+      <a href="https://tomaszjader.github.io/balcony-cow/">BalconyCow ↗</a>
+      <a href="https://tomaszjader.github.io/balcony-farm/">BalconyFarm ↗</a>
+    </nav>
+    <p>Fikcyjna historia. Ilustracje wygenerowano za pomocą AI, a film i dźwięk powstały w Higgsfieldzie.</p>
     <a href="#top">Wróć na górę ↑</a>
   </footer>
 </body>
